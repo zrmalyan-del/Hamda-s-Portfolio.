@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حمدة الدرعي — تطوير الإنسان وصناعة الأثر</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --warm: #C4793A;
+    --warm-light: #E8A96A;
+    --warm-dark: #8B4F1E;
+    --cream: #FAF6F0;
+    --cream-dark: #F0E8DB;
+    --brown: #3D2410;
+    --brown-mid: #6B3F1A;
+    --text: #2C1810;
+    --text-muted: #7A5A3A;
+    --white: #FFFFFF;
+    --card-bg: rgba(255,255,255,0.85);
+    --shadow: 0 4px 32px rgba(61,36,16,0.10);
+    --radius: 18px;
+    --radius-sm: 10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; right: 0; left: 0; z-index: 100;
+    background: rgba(250,246,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196,121,58,0.15);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo { font-family: 'Amiri', serif; font-size: 1.25rem; font-weight: 700; color: var(--brown); }
+  .nav-logo span { color: var(--warm); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.9rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; font-weight: 500; }
+  .nav-links a:hover { color: var(--warm); }
+  .nav-cta {
+    background: var(--warm); color: white; border: none; cursor: pointer;
+    padding: 0.5rem 1.25rem; border-radius: 50px; font-family: 'Tajawal', sans-serif;
+    font-size: 0.9rem; font-weight: 700; transition: background 0.2s, transform 0.15s;
+    text-decoration: none; display: inline-block;
+  }
+  .nav-cta:hover { background: var(--warm-dark); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    padding: 100px 5% 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 80% 60% at 80% 50%, rgba(196,121,58,0.10) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 10% 80%, rgba(196,121,58,0.07) 0%, transparent 60%);
+  }
+  .hero-dots {
+    position: absolute; inset: 0; z-index: 0;
+    background-image: radial-gradient(circle, rgba(196,121,58,0.12) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 60% 70% at 85% 50%, black 30%, transparent 70%);
+  }
+  .hero-text { position: relative; z-index: 1; animation: fadeUp 0.8s ease both; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(196,121,58,0.12); border: 1px solid rgba(196,121,58,0.3);
+    color: var(--warm-dark); font-size: 0.82rem; font-weight: 700;
+    padding: 0.35rem 0.9rem; border-radius: 50px; margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--warm); display: block; }
+  .hero-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--brown);
+    margin-bottom: 1.25rem;
+  }
+  .hero-title span { color: var(--warm); }
+  .hero-sub {
+    font-size: 1.08rem; color: var(--text-muted); max-width: 480px;
+    line-height: 1.8; margin-bottom: 2rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--warm); color: white; padding: 0.75rem 1.75rem;
+    border-radius: 50px; font-family: 'Tajawal',sans-serif; font-size: 1rem;
+    font-weight: 700; text-decoration: none; transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(196,121,58,0.35);
+  }
+  .btn-primary:hover { background: var(--warm-dark); transform: translateY(-2px); box-shadow: 0 6px 28px rgba(196,121,58,0.45); }
+  .btn-secondary {
+    background: transparent; color: var(--brown); padding: 0.75rem 1.75rem;
+    border-radius: 50px; font-family: 'Tajawal',sans-serif; font-size: 1rem;
+    font-weight: 600; text-decoration: none; border: 1.5px solid rgba(61,36,16,0.25);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--warm); color: var(--warm); }
+
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 2.5rem;
+    padding-top: 2rem; border-top: 1px solid rgba(196,121,58,0.2);
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Amiri',serif; font-size: 2rem; font-weight: 700; color: var(--warm); line-height: 1; }
+  .stat-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; margin-top: 4px; }
+
+  .hero-card-wrap { position: relative; z-index: 1; animation: fadeUp 0.8s 0.2s ease both; }
+  .hero-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(196,121,58,0.18);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+  }
+  .profile-area {
+    display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem; border-bottom: 1px solid rgba(196,121,58,0.15);
+  }
+  .profile-img {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--warm-light), var(--warm-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Amiri',serif; font-size: 1.8rem; color: white; font-weight: 700;
+    flex-shrink: 0; border: 3px solid rgba(255,255,255,0.8);
+    box-shadow: 0 4px 16px rgba(196,121,58,0.3);
+  }
+  .profile-name { font-family: 'Amiri',serif; font-size: 1.3rem; font-weight: 700; color: var(--brown); }
+  .profile-title { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+  .cert-tag {
+    display: inline-block; background: rgba(196,121,58,0.1); color: var(--warm-dark);
+    font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 50px;
+    margin-top: 6px; border: 1px solid rgba(196,121,58,0.25);
+  }
+
+  .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .feature-item {
+    background: rgba(250,246,240,0.7); border-radius: var(--radius-sm);
+    padding: 0.9rem 1rem; border: 1px solid rgba(196,121,58,0.12);
+  }
+  .feature-item-title { font-size: 0.88rem; font-weight: 700; color: var(--brown); margin-bottom: 3px; }
+  .feature-item-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* ─── SECTIONS COMMON ─── */
+  section { padding: 80px 5%; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; font-weight: 700; color: var(--warm);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+  }
+  .section-label::before { content:''; width:24px; height:2px; background:var(--warm); display:block; }
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    font-weight: 700; color: var(--brown); line-height: 1.3;
+    margin-bottom: 0.75rem;
+  }
+  .section-sub { font-size: 1rem; color: var(--text-muted); max-width: 560px; line-height: 1.8; }
+  .section-head { margin-bottom: 3rem; }
+
+  /* ─── STATS BAR ─── */
+  #stats-bar {
+    background: var(--brown);
+    padding: 3rem 5%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    text-align: center;
+  }
+  .stats-bar-item .num {
+    font-family: 'Amiri',serif; font-size: 2.8rem; font-weight: 700;
+    color: var(--warm-light); line-height: 1;
+  }
+  .stats-bar-item .lbl { font-size: 0.88rem; color: rgba(255,255,255,0.65); margin-top: 6px; font-weight: 500; }
+
+  /* ─── DIFFERENTIATORS ─── */
+  #why { background: white; }
+  .diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .diff-card {
+    background: var(--cream); border-radius: var(--radius);
+    padding: 1.75rem; border: 1px solid rgba(196,121,58,0.15);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .diff-card::after {
+    content: ''; position: absolute; bottom: 0; right: 0;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, rgba(196,121,58,0.12), transparent 70%);
+    border-radius: 50%;
+  }
+  .diff-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(61,36,16,0.12); }
+  .diff-icon {
+    width: 48px; height: 48px; background: rgba(196,121,58,0.12);
+    border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1rem;
+  }
+  .diff-title { font-size: 1.05rem; font-weight: 700; color: var(--brown); margin-bottom: 0.5rem; }
+  .diff-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--cream); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .service-card {
+    background: white; border-radius: var(--radius);
+    padding: 2rem 1.75rem; border: 1px solid rgba(196,121,58,0.15);
+    box-shadow: 0 2px 16px rgba(61,36,16,0.06);
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(61,36,16,0.12); }
+  .service-card.featured {
+    background: var(--brown); border-color: var(--brown);
+    color: white;
+  }
+  .service-card.featured .service-title { color: white; }
+  .service-card.featured .service-text { color: rgba(255,255,255,0.7); }
+  .service-card.featured .service-feature { color: rgba(255,255,255,0.85); border-color: rgba(255,255,255,0.15); }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: var(--radius-sm);
+    background: rgba(196,121,58,0.12);
+    display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+  }
+  .service-card.featured .service-icon { background: rgba(255,255,255,0.12); }
+  .service-badge {
+    display: inline-block; background: var(--warm); color: white;
+    font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 50px;
+    margin-bottom: 0.5rem; align-self: flex-start;
+  }
+  .service-title { font-size: 1.15rem; font-weight: 700; color: var(--brown); }
+  .service-text { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+  .service-features { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
+  .service-feature {
+    font-size: 0.85rem; color: var(--text-muted);
+    padding-bottom: 0.5rem; border-bottom: 1px solid rgba(196,121,58,0.12);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .service-feature::before { content: '✓'; color: var(--warm); font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+  .service-card.featured .service-feature::before { color: var(--warm-light); }
+  .service-cta {
+    margin-top: auto; padding: 0.65rem 1.25rem; border-radius: 50px;
+    font-family: 'Tajawal',sans-serif; font-size: 0.9rem; font-weight: 700;
+    cursor: pointer; text-decoration: none; text-align: center;
+    display: block; transition: all 0.2s;
+    background: var(--cream); color: var(--brown); border: 1.5px solid rgba(61,36,16,0.2);
+  }
+  .service-cta:hover { background: rgba(196,121,58,0.1); border-color: var(--warm); color: var(--warm); }
+  .service-card.featured .service-cta {
+    background: var(--warm); color: white; border-color: var(--warm);
+    box-shadow: 0 4px 16px rgba(196,121,58,0.4);
+  }
+  .service-card.featured .service-cta:hover { background: var(--warm-light); }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { background: white; }
+  .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .test-card {
+    background: var(--cream); border-radius: var(--radius);
+    padding: 1.75rem; border: 1px solid rgba(196,121,58,0.15);
+    position: relative;
+  }
+  .test-quote {
+    font-family: 'Amiri',serif; font-size: 3.5rem; line-height: 0.5;
+    color: var(--warm); opacity: 0.25; margin-bottom: 1rem; display: block;
+  }
+  .test-text { font-size: 0.95rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; font-style: italic; }
+  .test-person { display: flex; align-items: center; gap: 0.75rem; }
+  .test-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--warm-light), var(--warm));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; font-weight: 700; color: white; flex-shrink: 0;
+  }
+  .test-name { font-size: 0.9rem; font-weight: 700; color: var(--brown); }
+  .test-role { font-size: 0.78rem; color: var(--text-muted); margin-top: 1px; }
+  .stars { color: var(--warm); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 2px; }
+
+  /* ─── JOURNEY ─── */
+  #journey { background: var(--cream); }
+  .journey-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .journey-items { display: flex; flex-direction: column; gap: 1.5rem; }
+  .journey-item { display: flex; gap: 1.25rem; align-items: flex-start; }
+  .journey-num {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--warm); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Amiri',serif; font-size: 1.1rem; font-weight: 700;
+    flex-shrink: 0; box-shadow: 0 4px 12px rgba(196,121,58,0.35);
+  }
+  .journey-body { padding-top: 6px; }
+  .journey-title { font-size: 1rem; font-weight: 700; color: var(--brown); margin-bottom: 4px; }
+  .journey-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+  .journey-right {
+    background: white; border-radius: var(--radius);
+    padding: 2.5rem; border: 1px solid rgba(196,121,58,0.15);
+    box-shadow: var(--shadow);
+  }
+  .work-list { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1.5rem; }
+  .work-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;
+    padding-bottom: 0.85rem; border-bottom: 1px solid rgba(196,121,58,0.1);
+  }
+  .work-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .work-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warm); flex-shrink: 0; margin-top: 7px; }
+
+  /* ─── FAQ ─── */
+  #faq { background: white; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 900px; margin: 0 auto; }
+  .faq-item {
+    background: var(--cream); border-radius: var(--radius-sm);
+    border: 1px solid rgba(196,121,58,0.15);
+    overflow: hidden;
+  }
+  .faq-q {
+    padding: 1rem 1.25rem; font-size: 0.93rem; font-weight: 700;
+    color: var(--brown); cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    user-select: none;
+  }
+  .faq-q:hover { color: var(--warm); }
+  .faq-arrow { font-size: 1.1rem; color: var(--warm); transition: transform 0.25s; flex-shrink: 0; }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.25s;
+    font-size: 0.88rem; color: var(--text-muted); line-height: 1.75;
+    padding: 0 1.25rem;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 1.25rem 1rem; }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+  /* ─── CTA ─── */
+  #cta {
+    background: var(--brown);
+    padding: 80px 5%;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #cta::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(196,121,58,0.25), transparent);
+  }
+  #cta::after {
+    content:''; position:absolute; inset:0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .cta-inner { position: relative; z-index: 1; }
+  .cta-title {
+    font-family: 'Amiri',serif; font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700; color: white; margin-bottom: 1rem; line-height: 1.3;
+  }
+  .cta-sub { font-size: 1rem; color: rgba(255,255,255,0.65); margin-bottom: 2.5rem; max-width: 520px; margin-inline: auto; line-height: 1.8; }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-wa {
+    background: #25D366; color: white; padding: 0.85rem 2rem;
+    border-radius: 50px; font-family: 'Tajawal',sans-serif; font-size: 1rem;
+    font-weight: 700; text-decoration: none; transition: all 0.2s; display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  }
+  .btn-wa:hover { background: #1ebe5d; transform: translateY(-2px); }
+  .btn-outline-white {
+    background: transparent; color: white; padding: 0.85rem 2rem;
+    border-radius: 50px; font-family: 'Tajawal',sans-serif; font-size: 1rem;
+    font-weight: 700; text-decoration: none; transition: all 0.2s;
+    border: 1.5px solid rgba(255,255,255,0.35);
+  }
+  .btn-outline-white:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.7); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #1E0F06; padding: 2rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo { font-family: 'Amiri',serif; font-size: 1.1rem; color: rgba(255,255,255,0.8); }
+  .footer-logo span { color: var(--warm-light); }
+  .footer-text { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+  .footer-social { display: flex; gap: 1rem; }
+  .footer-social a { font-size: 0.8rem; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+  .footer-social a:hover { color: var(--warm-light); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; padding-top: 88px; }
+    .hero-card-wrap { display: none; }
+    #stats-bar { grid-template-columns: repeat(2,1fr); }
+    .diff-grid, .services-grid, .test-grid { grid-template-columns: 1fr 1fr; }
+    .journey-grid { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .diff-grid, .services-grid, .test-grid { grid-template-columns: 1fr; }
+    #stats-bar { grid-template-columns: repeat(2,1fr); gap: 1.5rem; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">حمدة <span>الدرعي</span></div>
+  <ul class="nav-links">
+    <li><a href="#why">مميزاتي</a></li>
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#testimonials">آراء العملاء</a></li>
+    <li><a href="#journey">رحلة التحول</a></li>
+    <li><a href="#faq">الأسئلة الشائعة</a></li>
+  </ul>
+  <a href="https://wa.me/971506446427" class="nav-cta">احجزي البداية</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-text">
+    <div class="hero-badge">مدرب دولي معتمد • TOT دولي</div>
+    <h1 class="hero-title">تحوّل حقيقي<br>في <span>الأداء،</span><br>الوعي، والتأثير</h1>
+    <p class="hero-sub">أنا حمدة الدرعي، أقدم تجارب تدريبية عميقة تصنع تغييراً في التفكير قبل السلوك، وتحوّل الإمكانات إلى نتائج ملموسة ومستدامة.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/971506446427" class="btn-primary">احجزي جلستك الأولى</a>
+      <a href="#services" class="btn-secondary">استكشفي الخدمات</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">+500</div>
+        <div class="stat-label">متدرب ومتدربة</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">+10</div>
+        <div class="stat-label">سنوات خبرة</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">+8</div>
+        <div class="stat-label">اعتمادات دولية</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-card-wrap">
+    <div class="hero-card">
+      <div class="profile-area">
+        <div class="profile-img">حد</div>
+        <div>
+          <div class="profile-name">حمدة الدرعي</div>
+          <div class="profile-title">تطوير الإنسان وصناعة الأثر</div>
+          <div class="cert-tag">🏅 مدرب دولي معتمد</div>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <div class="feature-item-title">TOT دولي</div>
+          <div class="feature-item-sub">اعتمادات متقدمة عالمية</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item-title">كوتشينج وقيادة</div>
+          <div class="feature-item-sub">تأهيل لبناء التأثير</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item-title">نتائج ملموسة</div>
+          <div class="feature-item-sub">قابلة للقياس والتطوير</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item-title">أثر مستدام</div>
+          <div class="feature-item-sub">وعي وتوازن وقرار</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div id="stats-bar">
+  <div class="stats-bar-item reveal">
+    <div class="num">+500</div>
+    <div class="lbl">متدرب ومتدربة استفادوا من البرامج</div>
+  </div>
+  <div class="stats-bar-item reveal">
+    <div class="num">+10</div>
+    <div class="lbl">سنوات من الخبرة الميدانية</div>
+  </div>
+  <div class="stats-bar-item reveal">
+    <div class="num">+8</div>
+    <div class="lbl">اعتمادات دولية معتمدة</div>
+  </div>
+  <div class="stats-bar-item reveal">
+    <div class="num">3</div>
+    <div class="lbl">دول تقديم برامج تدريبية</div>
+  </div>
+</div>
+
+<!-- WHY -->
+<section id="why">
+  <div class="section-head reveal">
+    <div class="section-label">ما يميزني</div>
+    <h2 class="section-title">ما الذي يميّز تجربتي؟</h2>
+    <p class="section-sub">منظومة متكاملة من الاعتمادات والخبرة تجعل كل برنامج تحولاً حقيقياً لا مجرد تدريب.</p>
+  </div>
+  <div class="diff-grid">
+    <div class="diff-card reveal">
+      <div class="diff-icon">🏅</div>
+      <div class="diff-title">اعتمادات دولية متقدمة</div>
+      <p class="diff-text">أكثر من اعتماد دولي متقدم في تدريب المدربين من جهات عالمية في لندن وبريطانيا ومؤسسات تدريب مرموقة.</p>
+    </div>
+    <div class="diff-card reveal">
+      <div class="diff-icon">📜</div>
+      <div class="diff-title">ترخيص مهني معتمد</div>
+      <p class="diff-text">مدرب محترف دولي مرخص في برامج التوجيه والتأثير، مع تركيز على بناء نتائج عملية قابلة للقياس.</p>
+    </div>
+    <div class="diff-card reveal">
+      <div class="diff-icon">🌱</div>
+      <div class="diff-title">كوتشينج وإدارة حياة</div>
+      <p class="diff-text">ممارسة متقدمة في الكوتشينج وإدارة الحياة بما يعزز الوضوح، الثقة، والانتقال إلى مستوى أعلى من الإنجاز.</p>
+    </div>
+    <div class="diff-card reveal">
+      <div class="diff-icon">🎯</div>
+      <div class="diff-title">قيادة مؤثرة</div>
+      <p class="diff-text">تأهيل احترافي في القيادة المؤثرة عبر منهجيات عالمية تسهم في ترسيخ الحضور والتأثير الفعّال.</p>
+    </div>
+    <div class="diff-card reveal">
+      <div class="diff-icon">✨</div>
+      <div class="diff-title">تصميم برامج تحويلية</div>
+      <p class="diff-text">برامج مبنية بعناية لتغيير التفكير قبل السلوك، وتعزيز الوعي والتوازن وصناعة القرار.</p>
+    </div>
+    <div class="diff-card reveal">
+      <div class="diff-icon">🤝</div>
+      <div class="diff-title">خبرة مجتمعية مؤثرة</div>
+      <p class="diff-text">حضور مجتمعي وتطوعي فعّال يعكس رسالة إنسانية واضحة وأثراً يتجاوز قاعة التدريب.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-head reveal">
+    <div class="section-label">الخدمات</div>
+    <h2 class="section-title">ماذا أقدم لكِ؟</h2>
+    <p class="section-sub">برامج مصممة لتحقيق تحول حقيقي — سواء كنتِ فرداً تبحثين عن نفسك أو مؤسسة تبني كوادرها.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🎓</div>
+      <div class="service-title">برامج التدريب المؤسسي</div>
+      <p class="service-text">تدريب الفرق والمؤسسات على القيادة والتأثير وبناء الهوية المهنية بنتائج قابلة للقياس.</p>
+      <ul class="service-features">
+        <li class="service-feature">تصميم برنامج مخصص لاحتياجاتك</li>
+        <li class="service-feature">قيادة وإدارة الفرق</li>
+        <li class="service-feature">تقرير قياس الأثر بعد التدريب</li>
+      </ul>
+      <a href="https://wa.me/971506446427" class="service-cta">استفسري الآن</a>
+    </div>
+    <div class="service-card featured reveal">
+      <div class="service-badge">الأكثر طلباً</div>
+      <div class="service-icon">🌟</div>
+      <div class="service-title">برنامج TOT — تأهيل المدربين</div>
+      <p class="service-text">مسار متكامل لإعداد المدربين المحترفين وفق معايير دولية — من التصميم حتى التقديم والتأثير.</p>
+      <ul class="service-features">
+        <li class="service-feature">اعتماد دولي معترف به</li>
+        <li class="service-feature">مهارات التصميم والتقديم</li>
+        <li class="service-feature">مرافقة ودعم ما بعد البرنامج</li>
+      </ul>
+      <a href="https://wa.me/971506446427" class="service-cta">احجزي مقعدك</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">💎</div>
+      <div class="service-title">جلسات الكوتشينج الفردي</div>
+      <p class="service-text">جلسات عميقة واحدة-لواحدة لتحرير الإمكانات وتحقيق الأهداف بوضوح وتوازن وثقة حقيقية.</p>
+      <ul class="service-features">
+        <li class="service-feature">جلسة تشخيصية مجانية</li>
+        <li class="service-feature">خطة مخصصة لأهدافك</li>
+        <li class="service-feature">متابعة بين الجلسات</li>
+      </ul>
+      <a href="https://wa.me/971506446427" class="service-cta">ابدئي رحلتك</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-head reveal" style="text-align:center;">
+    <div class="section-label" style="justify-content:center;">آراء المتدربات</div>
+    <h2 class="section-title">ماذا قالوا عن التجربة؟</h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card reveal">
+      <span class="test-quote">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="test-text">تدريب حمدة غيّر طريقة تفكيري بالكامل. لم أكن أتوقع أن برنامجاً واحداً يمكن أن يصنع هذا الأثر العميق في وقت قصير.</p>
+      <div class="test-person">
+        <div class="test-avatar">سم</div>
+        <div>
+          <div class="test-name">سارة المطيري</div>
+          <div class="test-role">مديرة موارد بشرية</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal">
+      <span class="test-quote">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="test-text">انتهجت جلسات الكوتشينج معها وكانت نقطة تحوّل حقيقية. أصبح لدي وضوح لم يكن موجوداً من قبل واتجاه واضح لمستقبلي.</p>
+      <div class="test-person">
+        <div class="test-avatar">نع</div>
+        <div>
+          <div class="test-name">نوف العتيبي</div>
+          <div class="test-role">رائدة أعمال</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal">
+      <span class="test-quote">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="test-text">حضرت برنامج TOT وخرجت منه بأدوات احترافية حقيقية. حمدة لا تعلّم فقط — هي تُلهم وتُحدث تحولاً من الداخل.</p>
+      <div class="test-person">
+        <div class="test-avatar">ره</div>
+        <div>
+          <div class="test-name">رهف الهاجري</div>
+          <div class="test-role">مدربة معتمدة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="journey-grid">
+    <div>
+      <div class="section-label reveal">رحلة التحول</div>
+      <h2 class="section-title reveal">كيف تبدأ رحلتك معي؟</h2>
+      <p class="section-sub reveal" style="margin-bottom:2rem;">خطوات واضحة توصلك من التردد إلى الوضوح إلى الأثر.</p>
+      <div class="journey-items">
+        <div class="journey-item reveal">
+          <div class="journey-num">١</div>
+          <div class="journey-body">
+            <div class="journey-title">جلسة استكشافية مجانية</div>
+            <p class="journey-desc">نتعرف على بعض ونحدد احتياجك الحقيقي وأكثر ما يناسبك من البرامج.</p>
+          </div>
+        </div>
+        <div class="journey-item reveal">
+          <div class="journey-num">٢</div>
+          <div class="journey-body">
+            <div class="journey-title">خطة مخصصة لهدفك</div>
+            <p class="journey-desc">نصمم معاً مساراً واضحاً يتناسب مع أهدافك وظروفك وإيقاع حياتك.</p>
+          </div>
+        </div>
+        <div class="journey-item reveal">
+          <div class="journey-num">٣</div>
+          <div class="journey-body">
+            <div class="journey-title">التنفيذ والمرافقة</div>
+            <p class="journey-desc">تبدئين رحلتك مع متابعة مستمرة ودعم حقيقي في كل خطوة.</p>
+          </div>
+        </div>
+        <div class="journey-item reveal">
+          <div class="journey-num">٤</div>
+          <div class="journey-body">
+            <div class="journey-title">قياس الأثر والاستدامة</div>
+            <p class="journey-desc">نقيس نتائجك الحقيقية ونرسّخ التحول لضمان استمراريته بعيداً عن جلساتنا.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="journey-right reveal">
+      <div class="section-label">أعمل معك على</div>
+      <h3 style="font-family:'Amiri',serif; font-size:1.5rem; font-weight:700; color:var(--brown); margin-top:0.5rem; margin-bottom:0.5rem;">ثقة المجتمع وتميز الأثر</h3>
+      <ul class="work-list">
+        <li class="work-item"><div class="work-dot"></div>إعادة برمجة أنماط التفكير</li>
+        <li class="work-item"><div class="work-dot"></div>رفع مستوى الوعي الذاتي والمهني</li>
+        <li class="work-item"><div class="work-dot"></div>تعزيز التوازن النفسي وجودة الحياة</li>
+        <li class="work-item"><div class="work-dot"></div>تمكينك من قيادة نفسك والآخرين بثقة</li>
+        <li class="work-item"><div class="work-dot"></div>سفيرة الوعي الأسري</li>
+        <li class="work-item"><div class="work-dot"></div>تكريم رسمي في ملتقيات مجتمعية</li>
+        <li class="work-item"><div class="work-dot"></div>جوائز في الخدمة المجتمعية</li>
+        <li class="work-item"><div class="work-dot"></div>عضوية ومشاركة في العمل التطوعي والإنساني</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-head reveal" style="text-align:center; max-width:600px; margin:0 auto 3rem;">
+    <div class="section-label" style="justify-content:center;">الأسئلة الشائعة</div>
+    <h2 class="section-title">أسئلة قد تدور في ذهنك</h2>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-item reveal">
+      <div class="faq-q">هل البرامج مناسبة للمبتدئين؟ <span class="faq-arrow">▾</span></div>
+      <div class="faq-a">نعم تماماً — البرامج مصممة لتناسب جميع المستويات، من لا تملك أي خبرة سابقة إلى من تريد الارتقاء بمهاراتها الحالية.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">كيف أختار البرنامج المناسب لي؟ <span class="faq-arrow">▾</span></div>
+      <div class="faq-a">تواصلي معي عبر واتساب لجلسة استكشافية مجانية، سنحدد معاً أنسب برنامج بناءً على أهدافك واحتياجاتك.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">هل الجلسات حضورية أم عن بُعد؟ <span class="faq-arrow">▾</span></div>
+      <div class="faq-a">نقدم الخيارين — حضورياً في الإمارات والسعودية، وعن بُعد عبر الإنترنت لمتدربات من مختلف دول العالم.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">ما مدة برنامج TOT؟ <span class="faq-arrow">▾</span></div>
+      <div class="faq-a">يتراوح البرنامج بين أسبوع وثلاثة أسابيع حسب المسار المختار، مع متابعة ما بعد التدريب لضمان التطبيق.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">هل تقدمين تدريبات للمؤسسات؟ <span class="faq-arrow">▾</span></div>
+      <div class="faq-a">نعم، نقدم حلولاً مؤسسية مخصصة للشركات والجهات الحكومية، بما فيها تصميم البرامج وقياس الأثر.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">كيف أضمن استمرار التحول بعد البرنامج؟ <span class="faq-arrow">▾</span></div>
+      <div class="faq-a">البرامج مصممة لبناء عادات وأنماط تفكير مستدامة، مع متابعة ما بعد التدريب للتأكد من تطبيق ما تعلمتِه.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner">
+    <h2 class="cta-title">ابدئي رحلتك الآن</h2>
+    <p class="cta-sub">التغيير يبدأ بخطوة. إذا كنتِ تبحثين عن وعي أعمق، تأثير أقوى، وتوازن حقيقي — فهذه هي نقطة البداية.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/971506446427" class="btn-wa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        تواصلي عبر واتساب: 0506446427
+      </a>
+      <a href="#services" class="btn-outline-white">استكشفي الخدمات</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">حمدة <span>الدرعي</span> — تطوير الإنسان وصناعة الأثر</div>
+  <div class="footer-text">© 2025 جميع الحقوق محفوظة</div>
+  <div class="footer-social">
+    <a href="#">إنستغرام</a>
+    <a href="#">لينكدإن</a>
+    <a href="https://wa.me/971506446427">واتساب</a>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
